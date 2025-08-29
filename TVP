@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exam Tips Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #chatbox { border: 1px solid #ccc; padding: 10px; width: 400px; height: 300px; overflow-y: scroll; }
+    #userInput { width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>Exam Tips Chatbot</h1>
+  <div id="chatbox"></div>
+  <input type="text" id="userInput" placeholder="Ask me an exam tip..." />
+  <button onclick="askTip()">Ask</button>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+
+    const tips = {
+      "math": "Practice solving problems daily and review formulas often.",
+      "stress": "Take deep breaths, exercise, and take regular breaks to stay calm.",
+      "memorize": "Use flashcards and try teaching the material to someone else.",
+      "time management": "Make a study schedule and stick to it to cover all topics.",
+      "procrastination": "Break tasks into smaller pieces and start with easy topics."
+    };
+
+    function appendMessage(sender, message) {
+      const msg = document.createElement('div');
+      msg.textContent = sender + ": " + message;
+      chatbox.appendChild(msg);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function askTip() {
+      const input = document.getElementById('userInput').value.toLowerCase();
+      appendMessage("You", input);
+
+      let foundTip = "Sorry, I don’t have a tip for that yet. Try asking about math, stress, memorize, time management, or procrastination.";
+      for (const key in tips) {
+        if (input.includes(key)) {
+          foundTip = tips[key];
+          break;
+        }
+      }
+      appendMessage("ExamBot", foundTip);
+      document.getElementById('userInput').value = "";
+    }
+  </script>
+</body>
+</html>
